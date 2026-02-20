@@ -1,0 +1,132 @@
+{
+  "usuarios": [
+    {
+      "id": "1",
+      "documento": "1234567890",
+      "nombre": "Carlos",
+      "apellido": "Rodríguez",
+      "email": "carlos.rodriguez@ejemplo.com"
+    },
+    {
+      "id": "2",
+      "documento": "0987654321",
+      "nombre": "María",
+      "apellido": "González",
+      "email": "maria.gonzalez@ejemplo.com"
+    },
+    {
+      "id": "3",
+      "documento": "1122334455",
+      "nombre": "Juan",
+      "apellido": "Martínez",
+      "email": "juan.martinez@ejemplo.com"
+    },
+    {
+      "id": "4",
+      "documento": "1201899",
+      "nombre": "Ramón",
+      "apellido": "López",
+      "email": "Ramón.lopez@ejemplo.com"
+    }
+  ],
+  "tareas": [
+    {
+      "id": "3",
+      "documento": "0987654321",
+      "titulo": "Preparar presentación",
+      "descripcion": "Crear slides para la reunión del viernes con el equipo de marketing.",
+      "estado": "Completada"
+    },
+    {
+      "id": "d9b1",
+      "documento": "1201899",
+      "titulo": "siono",
+      "descripcion": "papapapapappapapapa",
+      "estado": "en_proceso"
+    },
+    {
+      "id": "8b10",
+      "documento": "1234567890",
+      "titulo": "<sfdvsdsd",
+      "descripcion": "dsdsddssd",
+      "estado": "en_proceso"
+    },
+    {
+      "id": "0caf",
+      "documento": "1234567890",
+      "titulo": "assa",
+      "descripcion": "sasss",
+      "estado": "en_proceso"
+    },
+    {
+      "id": "cb75",
+      "documento": "1234567890",
+      "titulo": "assaasasas",
+      "descripcion": "sasassaas",
+      "estado": "pendiente"
+    },
+    {
+      "id": "b8d8",
+      "documento": "1234567890",
+      "titulo": "ddsdddd",
+      "descripcion": "sssssssss",
+      "estado": "en_proceso"
+    },
+    {
+      "id": "5727",
+      "documento": "1234567890",
+      "titulo": "ssssss",
+      "descripcion": "sssss",
+      "estado": "pendiente"
+    },
+    {
+      "id": "4101",
+      "documento": "1234567890",
+      "titulo": "aaassasasa",
+      "descripcion": "sasasasasa",
+      "estado": "pendiente"
+    },
+    {
+      "id": "e2e3",
+      "documento": "1234567890",
+      "titulo": "asasassa",
+      "descripcion": "sasasasasa",
+      "estado": "pendiente"
+    },
+    {
+      "id": "a905",
+      "documento": "1234567890",
+      "titulo": "fdfdfdf",
+      "descripcion": "ffffdsdf",
+      "estado": "en_proceso"
+    },
+    {
+      "id": "dc7d",
+      "documento": "1234567890",
+      "titulo": "wddiusadisdid",
+      "descripcion": "sdaadsdas",
+      "estado": "completada"
+    },
+    {
+      "id": "fa41",
+      "documento": "1234567890",
+      "titulo": "ssasas",
+      "descripcion": "saasssaas",
+      "estado": "pendiente"
+    },
+    {
+      "id": "6d0f",
+      "documento": "1234567890",
+      "titulo": "asaass",
+      "descripcion": "aasssss",
+      "estado": "pendiente"
+    },
+    {
+      "id": "05e5",
+      "documento": "1234567890",
+      "titulo": "ssssss",
+      "descripcion": "sssss",
+      "estado": "pendiente"
+    }
+  ]
+}

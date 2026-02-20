@@ -1,189 +1,99 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registro de Mensajes - Ejercicio DOM</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Mensajes - SENA</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+<body>
+    <div class="container">
+        <header class="card header-main">
+            <h1>Registro de Mensajes</h1>
+            <p>Practica la manipulación del DOM en tiempo real</p>
+        </header>
 
-<body> 
-  <div class="container">
-    <!-- Encabezado principal -->
-    <header class="header">
-      <h1 class="header__title">Registro de Mensajes</h1>
-      <p class="header__subtitle">Practica la manipulación del DOM en tiempo real</p>
-    </header>
+        <section class="card">
+            <h2>Búsqueda del Usuario</h2>
+            <form id="formBusqueda">
+                <div class="form-group-inline">
+                    <input type="text" id="docInput" placeholder=" ingrese usuario" required>
+                    <button type="submit" class="btn-primary">Consultar Usuario</button>
+                </div>
+            </form>
+            <div id="statusUsuario" class="status-box"></div>
+        </section>
 
-    <!-- Sección de búsqueda de usuario -->
-<section class="form-section">
-  <div class="card">
-    <h2 class="card__title">Buscar Usuario</h2>
-    
-    <form id="usuario" class="form">
-      <div class="form__group">
-        <label for="documento" class="form__label">Documento</label>
-        <input 
-          type="text" 
-          id="documento" 
-          class="form__input" 
-          placeholder="Ingresa el número de documento"
-          required>
-      </div>
-      <button type="submit" class="btn btn--primary">
-        <span class="btn__text">Buscar</span>
-        <span class="btn__icon">🔍</span>
-      </button>
-    </form>
+        <section id="seccionRegistro" class="card hidden">
+            <h2>Nueva Tarea / Mensaje</h2>
+            <form id="formRegistro">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="titulo" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="descripcion" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="estado">
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en_proceso">En Proceso</option>
+                        <option value="completada">Completada</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-success">Agregar Registro ➕</button>
+            </form>
+        </section>
 
-    <!-- Esta sección está oculta al inicio -->
-    <div id="datosUsuario" class="hidden" style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--color-gray-200);">
-      <h3 style="color: var(--color-primary); margin-bottom: 1rem;">Usuario Encontrado</h3>
-      <div id="infoUsuario"></div>
-    </div>
-  </div>
-</section>
+        <section id="seccionTabla" class="card hidden">
+            <h2>Registros en Base de Datos</h2>
+            <p id="contador">0 registros</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCuerpo">
+                        </tbody>
+                </table>
+            </div>
+        </section>
 
-<!-- Formulario de tareas (inicialmente oculto) -->
-<section class="form-section hidden" id="seccionTareas">
-  <div class="card">
-    <h2 class="card__title">Registrar Nueva Tarea</h2>
-    
-    <form id="formularioTareas" class="form" novalidate>
-      <div class="form__group">
-        <label for="tituloTarea" class="form__label">Título de la tarea</label>
-        <input 
-          type="text" 
-          id="tituloTarea" 
-          class="form__input" 
-          placeholder="Ej: Completar informe"
-          required>
-        <span class="form__error" id="errorTitulo"></span>
-      </div>
-
-      <div class="form__group">
-        <label for="descripcionTarea" class="form__label">Descripción</label>
-        <textarea 
-          id="descripcionTarea" 
-          class="form__input form__textarea" 
-          placeholder="Describe la tarea..."
-          rows="3"
-          required></textarea>
-        <span class="form__error" id="errorDescripcion"></span>
-      </div>
-
-      <div class="form__group">
-        <label for="estadoTarea" class="form__label">Estado</label>
-        <select id="estadoTarea" class="form__input" required>
-          <option value="">Selecciona un estado</option>
-          <option value="pendiente">Pendiente</option>
-          <option value="en_proceso">En Proceso</option>
-          <option value="completada">Completada</option>
-        </select>
-        <span class="form__error" id="errorEstado"></span>
-      </div>
-
-      <button type="submit" class="btn btn--primary" id="btnAgregarTarea">
-        <span class="btn__text">Agregar Tarea</span>
-        <span class="btn__icon">➕</span>
-      </button>
-    </form>
-  </div>
-</section>
-    <!-- Área de tareas -->
-<section class="messages-section hidden" id="seccionListaTareas">
-  <div class="messages-header">
-    <h2 class="messages-header__title">Tareas del Usuario</h2>
-    <span class="messages-header__count" id="contadorTareas">0 tareas</span>
-  </div>
-
-  <div id="contenedorTabla">
-    <!-- Mensaje cuando no hay tareas -->
-    <div class="messages-empty" id="mensajeSinTareas">
-      <svg class="messages-empty__icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-        <path d="M9 11l3 3L22 4"></path>
-        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
-      </svg>
-      <p class="messages-empty__text">No hay tareas registradas</p>
-      <p class="messages-empty__subtext">Agrega la primera tarea usando el formulario de arriba</p>
+        <footer class="footer-text">
+            Ejercicio de manipulación del DOM | SENA - Desarrollo Web
+        </footer>
     </div>
 
-    <!-- Tabla de tareas -->
-    <table id="tablaTareas" class="tabla-tareas hidden">
-  <thead>
-    <tr>
-      <th>Título</th>
-      <th>Descripción</th>
-      <th>Estado</th>
-      <th>Acciones</th>
-    </tr>
-  </thead>
-  <tbody id="cuerpoTabla">
-    <!-- Las filas se agregan aquí dinámicamente -->
-  </tbody>
-</table>
-  </div>
-</section>
-
-    <!-- Footer informativo -->
-    <footer class="footer">
-      <p class="footer__text">Ejercicio de manipulación del DOM | SENA - Desarrollo Web</p>
-    </footer>
-  </div>
-
-<!-- Modal para editar tarea -->
-<div id="modalEditar" class="modal hidden">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3>Editar Tarea</h3>
-      <button class="modal-close" onclick="cerrarModalEditar()">✕</button>
+    <div id="modalUpdate" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3>Actualizar Registro</h3>
+            <form id="formUpdate">
+                <input type="hidden" id="updateId">
+                <label>Título</label>
+                <input type="text" id="updateTitulo" required>
+                <label>Descripción</label>
+                <textarea id="updateDesc" required></textarea>
+                <label>Estado</label>
+                <select id="updateEstado">
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en_proceso">En Proceso</option>
+                    <option value="completada">Completada</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    <button type="button" onclick="cerrarModal()" class="btn-cancel">Cancelar</button>
+                </div>
+            </form>
+        </div>
     </div>
-    
-    <form id="formEditar" class="form">
-      <input type="hidden" id="editarTareaId">
-      
-      <div class="form__group">
-        <label for="editarTitulo" class="form__label">Título</label>
-        <input 
-          type="text" 
-          id="editarTitulo" 
-          class="form__input" 
-          required>
-      </div>
 
-      <div class="form__group">
-        <label for="editarDescripcion" class="form__label">Descripción</label>
-        <textarea 
-          id="editarDescripcion" 
-          class="form__input form__textarea" 
-          rows="3"
-          required></textarea>
-      </div>
-
-      <div class="form__group">
-        <label for="editarEstado" class="form__label">Estado</label>
-        <select id="editarEstado" class="form__input" required>
-          <option value="pendiente">Pendiente</option>
-          <option value="en_proceso">En Proceso</option>
-          <option value="completada">Completada</option>
-        </select>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" onclick="cerrarModalEditar()">
-          Cancelar
-        </button>
-        <button type="submit" class="btn btn--primary">
-          <span class="btn__text">Guardar Cambios</span>
-        </button>
-      </div>
-    </form>
-  </div>
-</div>
-
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
-
 </html>
